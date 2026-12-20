@@ -1278,8 +1278,8 @@ a
             <p></p>
           </div>
           <div class="price-sizes">
-            <div class="size-price"><span class="size-label">بچووک</span><span class="size-value">٤٥٠٠ د.ع</span></div>
-            <div class="size-price"><span class="size-label">گەورە</span><span class="size-value">٥٥٠٠ د.ع</span></div>
+            <div class="size-price"><span class="size-label">بچووک</span><span class="size-value">٥٠٠٠ د.ع</span></div>
+            <div class="size-price"><span class="size-label">گەورە</span><span class="size-value">٦٠٠٠ د.ع</span></div>
           </div>
         </article>  
       </div>
