@@ -1040,16 +1040,20 @@ html, body {
     <div class="juice-category active" id="mix-juices">
       <div class="juice-grid">
         <article class="juice-card"><div class="item-photo"><img src="sunshine.jpg" alt="میکسی کوێستان" loading="lazy"></div><h4>کڕاڤا سەنشاین</h4><span class="price">٣٠٠٠ د.ع</span></article>
-        <article class="juice-card"><div class="item-photo"><img src="fresh.jpg" alt="میکسی ئەنتیۆکسیدانت" loading="lazy"></div><h4>فرێش کڕاڤا</h4><span class="price">٣٠٠٠ د.ع</span></article>
+        <article class="juice-card"><div class="item-photo"><img src="pink.jpg" alt="میکسی ئەنتیۆکسیدانت" loading="lazy"></div><h4>کڕاڤا پینک</h4><span class="price">٣٠٠٠ د.ع</span></article>
         <article class="juice-card"><div class="item-photo"><img src="matrix.jpg" alt="میکسی لیمۆ و تووی فەرەنگی" loading="lazy"></div><h4>کڕاڤا ماتریکس</h4><span class="price">٣٠٠٠ د.ع</span></article>
-        <article class="juice-card"><div class="item-photo"><img src="dream.jpg" alt="میکسی مانگۆ و پرتەقاڵ" loading="lazy"></div><h4>کڕاڤا دریم</h4><span class="price">٣٠٠٠ د.ع</span></article>
+        <article class="juice-card"><div class="item-photo"><img src="soft.jpg" alt="میکسی مانگۆ و پرتەقاڵ" loading="lazy"></div><h4>کڕاڤا دریم</h4><span class="price">٣٠٠٠ د.ع</span></article>
         <article class="juice-card"><div class="item-photo"><img src="acctive.jpg" alt="میکسی سێو و کیوی" loading="lazy"></div><h4>کڕاڤا ئەکتیڤ</h4><span class="price">٣٠٠٠ د.ع</span></article>
 
         <article class="juice-card"><div class="item-photo"><img src="oscar.jpg" alt="میکسی سێو و کیوی" loading="lazy"></div><h4>کڕاڤا ئۆسکار</h4><span class="price">٣٠٠٠ د.ع</span></article>
   
   
         <article class="juice-card featured"><div class="item-photo"><img src="cravamix.jpg" alt="میکسی تایبەتی کڕاڤە" loading="lazy"></div><h4>کڕاڤا میکس</h4><span class="price">٤٠٠٠ د.ع</span></article>
+
+         <article class="juice-card featured"><div class="item-photo"><img src="lemon.jpg" alt="میکسی تایبەتی کڕاڤە" loading="lazy"></div><h4>کڕاڤا لیمۆناد</h4><span class="price">٤٠٠٠ د.ع</span></article>
       </div>
+
+
     </div>
 
     <!-- Subsection 2: Pure Fruit Juices -->
@@ -1251,6 +1255,33 @@ html, body {
             <div class="size-price"><span class="size-label">گەورە</span><span class="size-value">٥٠٠٠ د.ع</span></div>
           </div>
         </article>
+
+
+          <article class="fries-card reveal-up">
+          <div class="item-photo item-photo-fries"><img src="crit.jpg" alt="پەتاتەی+کنتاکی+پەنیر" loading="lazy"></div>
+          <div class="fc-body">
+            <h4>پەتاتە+کنتاکی+پەنیر</h4>
+            <p></p>
+          </div>
+          <div class="price-sizes">
+            <div class="size-price"><span class="size-label">بچووک</span><span class="size-value">٤٠٠٠ د.ع</span></div>
+            <div class="size-price"><span class="size-label">گەورە</span><span class="size-value">٥٠٠٠ د.ع</span></div>
+          </div>
+        </article>
+
+
+
+          <article class="fries-card reveal-up">
+          <div class="item-photo item-photo-fries"><img src="crit.jpg" alt="پەتاتەی+کنتاکی+پەنیر" loading="lazy"></div>
+          <div class="fc-body">
+            <h4>پەتاتە+کنتاکی+پەنیر</h4>
+            <p></p>
+          </div>
+          <div class="price-sizes">
+            <div class="size-price"><span class="size-label">بچووک</span><span class="size-value">٤٠٠٠ د.ع</span></div>
+            <div class="size-price"><span class="size-label">گەورە</span><span class="size-value">٥٠٠٠ د.ع</span></div>
+          </div>
+        </article>  
       </div>
     </div>
   </div>
