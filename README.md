@@ -1053,7 +1053,7 @@ html, body {
          <article class="juice-card featured"><div class="item-photo"><img src="lemon.jpg" alt="میکسی تایبەتی کڕاڤە" loading="lazy"></div><h4>کڕاڤا لیمۆناد</h4><span class="price">٤٠٠٠ د.ع</span></article>
       </div>
 
-
+a
     </div>
 
     <!-- Subsection 2: Pure Fruit Juices -->
@@ -1260,7 +1260,7 @@ html, body {
           <article class="fries-card reveal-up">
           <div class="item-photo item-photo-fries"><img src="crit.jpg" alt="پەتاتەی+کنتاکی+پەنیر" loading="lazy"></div>
           <div class="fc-body">
-            <h4>پەتاتە+کنتاکی+پەنیر</h4>
+            <h4>پەتاتە+پەنیری تواوه</h4>
             <p></p>
           </div>
           <div class="price-sizes">
@@ -1274,12 +1274,12 @@ html, body {
           <article class="fries-card reveal-up">
           <div class="item-photo item-photo-fries"><img src="crit.jpg" alt="پەتاتەی+کنتاکی+پەنیر" loading="lazy"></div>
           <div class="fc-body">
-            <h4>پەتاتە+کنتاکی+پەنیر</h4>
+            <h4>پەتاتە+پەنیری تواوه+گۆشت</h4>
             <p></p>
           </div>
           <div class="price-sizes">
-            <div class="size-price"><span class="size-label">بچووک</span><span class="size-value">٤٠٠٠ د.ع</span></div>
-            <div class="size-price"><span class="size-label">گەورە</span><span class="size-value">٥٠٠٠ د.ع</span></div>
+            <div class="size-price"><span class="size-label">بچووک</span><span class="size-value">٤٥٠٠ د.ع</span></div>
+            <div class="size-price"><span class="size-label">گەورە</span><span class="size-value">٥٥٠٠ د.ع</span></div>
           </div>
         </article>  
       </div>
@@ -1514,5 +1514,102 @@ html, body {
     });
   });
 </script>
+
+<!-- ================= SNOW ANIMATION (add before </body>) ================= -->
+<style>
+  #snowCanvas{
+    position:fixed; inset:0; width:100%; height:100%;
+    pointer-events:none;   /* clicks go through to your site */
+    z-index:9000;          /* above content, below the preloader */
+  }
+</style>
+
+<script>
+(function () {
+  // Respect users who prefer reduced motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'snowCanvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+
+  let w, h, dpr, flakes = [];
+  const isMobile = () => window.innerWidth < 760;
+
+  // Pre-render one soft snowflake sprite (fast, and visible on cream AND dark sections)
+  const sprite = document.createElement('canvas');
+  const S = 32;
+  sprite.width = sprite.height = S;
+  const sctx = sprite.getContext('2d');
+  const g = sctx.createRadialGradient(S/2, S/2, 0, S/2, S/2, S/2);
+  g.addColorStop(0,   'rgba(255,255,255,1)');
+  g.addColorStop(0.45,'rgba(255,255,255,0.95)');
+  g.addColorStop(0.62,'rgba(200,215,230,0.55)');  /* soft bluish edge so it shows on light backgrounds */
+  g.addColorStop(1,   'rgba(200,215,230,0)');
+  sctx.fillStyle = g;
+  sctx.beginPath(); sctx.arc(S/2, S/2, S/2, 0, Math.PI * 2); sctx.fill();
+
+  function makeFlake(initial) {
+    const size = 4 + Math.random() * 10;               // px
+    return {
+      x: Math.random() * w,
+      y: initial ? Math.random() * h : -size - Math.random() * 40,
+      size,
+      speed: 0.5 + (size / 14) * 1.4,                  // bigger = closer = faster
+      drift: (Math.random() - 0.5) * 0.6,
+      sway: 0.4 + Math.random() * 1.1,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.55 + Math.random() * 0.45
+    };
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const target = isMobile() ? 55 : 120;
+    while (flakes.length < target) flakes.push(makeFlake(true));
+    flakes.length = target;
+  }
+
+  let t = 0, raf = null;
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    t += 0.01;
+
+    for (const f of flakes) {
+      f.y += f.speed;
+      f.x += f.drift + Math.sin(t * f.sway + f.phase) * 0.6;
+
+      if (f.y > h + f.size) Object.assign(f, makeFlake(false));
+      if (f.x > w + 20) f.x = -20;
+      if (f.x < -20) f.x = w + 20;
+
+      ctx.globalAlpha = f.alpha;
+      ctx.drawImage(sprite, f.x - f.size, f.y - f.size, f.size * 2, f.size * 2);
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+
+  // Pause when the tab is hidden to save battery
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+    else if (!raf) raf = requestAnimationFrame(frame);
+  });
+
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+  raf = requestAnimationFrame(frame);
+})();
+</script>
+<!-- ================= END SNOW ANIMATION ================= -->
+
 </body>
 </html>
